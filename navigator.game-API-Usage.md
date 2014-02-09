@@ -4,7 +4,7 @@ Import `include.js` and configure the game name:
 ```js
 <script src="http://localhost:5000/static/include.js"></script>
 <script type="text/javascript">
-    navigator.game.configure('test');
+    navigator.game.configure('game_name');
 </script>
 ```
 
