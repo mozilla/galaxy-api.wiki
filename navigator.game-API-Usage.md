@@ -21,21 +21,51 @@ Returns a `promise` object that contains a list of friends.
 
 Usage:
 ```js
-<script type="text/javascript">
-function requestFriends() {
-    navigator.game.getFriends().then(function (data)  {
-        // success handler goes here
-        if (!data || data.length <= 0) {
-            data = "No friends :(";
-        }
-        alert('Online friends with this game:\n' + data);
-    }, function (data) {
-        // failure handler goes here
-    })
-}
-</script>
-<button onclick="requestFriends();">Get friends that have played this game</button>
+navigator.game.getFriends().then(function (data)  {
+    // success handler goes here
+    if (!data || data.length <= 0) {
+        data = "No friends :(";
+    }
+    alert('Online friends with this game:\n' + data);
+}, function (data) {
+    // failure handler goes here
+})
 ```
 
+###`getFriendsPlaying()`
+Similar to `getFriends()`, but only gets the friends playing this game right now.
 
-WIP
+Usage:
+```js
+navigator.game.getFriendsPlaying().then(function (data)  {
+    // success handler goes here
+    if (!data || data.length <= 0) {
+        data = "No friends :(";
+    }
+    alert('Online friends playing this game:\n' + data);
+}, function (data) {
+    // failure handler goes here
+})
+```
+
+###`postFriend(friendID, blob)`
+Send a JSON blob (ex. `{"msg": "hi"}`) to the friend with ID `friendID`.
+
+###`updateScore(board, increment)`
+Update the given board with the latest score increment
+
+###`store(type, value)`
+Store a type and its value to local storage.
+
+###`retrieve(type)`
+Get the value associated with the type from local storage as a `promise` object.
+
+Usage:
+```js
+navigator.game.retrieve(form.rType.value).then(function (data)  {
+    // success handler goes here
+    alert('Retrieved value:\n' + data);
+}, function (data) {
+    // failure handler goes here
+})
+```
